@@ -1,4 +1,4 @@
-const C = "saha-rapor-v202612182050";
+const C = "saha-rapor-v202612182344";
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192-ea2.png", "./icon-512-ea2.png", "./icon-mask-512-ea2.png", "./apple-touch-icon-ea2.png"])).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 // Önce ağ (güncel sürüm), ağ yoksa önbellek – internet olmadan da açılır
